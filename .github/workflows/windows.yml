@@ -1,0 +1,24 @@
+name: Windows
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    # Do not run if the only files changed cannot affect the build
+    paths-ignore:
+      - "**.md"
+      - "**.MD"
+      - "LICENSE.pdf"
+      - "COPYRIGHT"
+  workflow_call:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    uses: Goddard-Fortran-Ecosystem/ci-workflows/.github/workflows/windows.yml@main
+    with:
+      gfe-deps: "pFUnit"
+      submodules: true
