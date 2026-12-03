@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [1.13.1] - 2026-12-03
+
+### Fixed
+
+- Include `cmake/CompilerSupport.cmake` by explicit path so that a parent project's own `CompilerSupport.cmake` (e.g., pFUnit) is not picked up instead when fArgParse is built as a subproject
+
 ## [1.13.0] - 2026-12-03
 
 ### Removed support
