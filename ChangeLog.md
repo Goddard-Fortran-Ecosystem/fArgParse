@@ -8,8 +8,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [1.13.1] - 2026-12-03
+
+### Fixed
+
+- Include `cmake/CompilerSupport.cmake` by explicit path so that a parent project's own `CompilerSupport.cmake` (e.g., pFUnit) is not picked up instead when fArgParse is built as a subproject
+
+## [1.13.0] - 2026-12-03
+
+### Removed support
+
+- The support window is now gfortran 14, 15 and 16 and the 3 most
+  recent yearly ifx releases (2024, 2025, 2026); see README.md
+  "Supported compilers".  The policy is shared with gFTL.
+- gfortran 12 and older: configure now fails.  gfortran 13 configures with a
+  warning and will be dropped in the next release.  Use
+  `-DFARGPARSE_ALLOW_UNSUPPORTED_COMPILER=ON` to configure anyway.
+- ifort: configure now fails; use ifx.
+
 ### Changed
 
+- Update submodule (gFTL-shared v1.13.0)
 - CI now uses the shared reusable workflows in [ci-workflows](https://github.com/Goddard-Fortran-Ecosystem/ci-workflows) (Linux, macOS, Intel, Nvidia build-only, Flang and Windows; see that repo for the current matrix). Removed the now-unused `tools/` CI scripts.
 
 ### Added
