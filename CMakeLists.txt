@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 
 project (FARGPARSE
-  VERSION 1.13.0
+  VERSION 1.13.1
   LANGUAGES Fortran)
 
 # Most users of this software do not (should not?) have permissions to
@@ -17,7 +17,8 @@ include(${CMAKE_Fortran_COMPILER_ID} RESULT_VARIABLE found)
 if(NOT found)
   message( FATAL_ERROR "Unrecognized Fortran compiler. Please use ifort, gfortran, NAG, PGI, or XL.")
 endif()
-include(CompilerSupport)
+# Explicit path: a parent project may have its own CompilerSupport.cmake earlier in CMAKE_MODULE_PATH
+include(${PROJECT_SOURCE_DIR}/cmake/CompilerSupport.cmake)
 fargparse_check_compiler_support()
 
 if (WIN32)
