@@ -369,8 +369,9 @@ contains
      integer :: i
      type(StringVector), pointer :: choices
 
-     integer :: arg_value_int
-     real :: arg_value_real
+      integer :: arg_value_int
+      real :: arg_value_real
+      character(:), allocatable :: tmp_str ! shortcut: LFortran #20112 ICE on `class(*), allocatable = character(:), pointer` in TBP, remove when fixed
 
 #ifdef __INTEL_COMPILER
      class(*), allocatable :: n_arguments
@@ -438,7 +439,8 @@ contains
               argument => embedded_value
               select case (action%get_type())
               case ('string')
-                 args = argument
+                 tmp_str = argument
+                 args = tmp_str
               case ('integer')
                  read(argument,*) arg_value_int
                  args = arg_value_int
@@ -463,7 +465,8 @@ contains
               else ! next token is a value
                  select case (action%get_type())
                  case ('string')
-                    args = argument
+                    tmp_str = argument
+                    args = tmp_str
                  case ('integer')
                     read(argument,*) arg_value_int
                     args = arg_value_int
