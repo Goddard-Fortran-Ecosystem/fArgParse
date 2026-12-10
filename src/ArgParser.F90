@@ -369,9 +369,8 @@ contains
      integer :: i
      type(StringVector), pointer :: choices
 
-      integer :: arg_value_int
-      real :: arg_value_real
-      character(:), allocatable :: tmp_str ! shortcut: LFortran #20112 ICE on `class(*), allocatable = character(:), pointer` in TBP, remove when fixed
+     integer :: arg_value_int
+     real :: arg_value_real
 
 #ifdef __INTEL_COMPILER
      class(*), allocatable :: n_arguments
@@ -439,8 +438,7 @@ contains
               argument => embedded_value
               select case (action%get_type())
               case ('string')
-                 tmp_str = argument
-                 args = tmp_str
+                 args = argument
               case ('integer')
                  read(argument,*) arg_value_int
                  args = arg_value_int
@@ -465,8 +463,7 @@ contains
               else ! next token is a value
                  select case (action%get_type())
                  case ('string')
-                    tmp_str = argument
-                    args = tmp_str
+                    args = argument
                  case ('integer')
                     read(argument,*) arg_value_int
                     args = arg_value_int
@@ -540,6 +537,10 @@ contains
          opt => option_iter%of()
          if (opt%has_default()) then
             q => opt%get_default()
+            ! shortcut: lfortran/lfortran#20476, remove #ifdef once select type on class(*), pointer dereferences _data
+#ifdef __LFORTRAN__
+            call option_values%insert(opt%get_destination(), q)
+#else
             ! workaround for gfortran
             select type (q)
             type is (String)
@@ -547,6 +548,7 @@ contains
             class default
                call option_values%insert(opt%get_destination(), q)
             end select
+#endif
          end if
          call option_iter%next()
       end do

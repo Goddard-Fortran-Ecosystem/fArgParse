@@ -216,20 +216,19 @@ contains
 
    ! Arg strings must either start with '-' or '--' and
    ! have at least one more word character
-   ! Workaround for LFortran#20106: dummy arg renamed from 'string' to avoid shadowing fp_String::String
-   logical function is_legal_option_string(str)
-      character(len=*), intent(in) :: str
+   logical function is_legal_option_string(string)
+      character(len=*), intent(in) :: string
 
       character(*), parameter :: LETTERS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
       character(*), parameter :: ALLOWED_CHARACTERS = LETTERS // '0123456789_-'
 
-      select case (len(str))
+      select case (len(string))
       case (0,1)
          is_legal_option_string = .false.
       case (2)
-         is_legal_option_string = (str(1:1) == '-' .and. verify(str(2:2), LETTERS) == 0)
+         is_legal_option_string = (string(1:1) == '-' .and. verify(string(2:2), LETTERS) == 0)
       case (3:)
-         is_legal_option_string = (str(1:2) == '--' .and. verify(str(3:), ALLOWED_CHARACTERS) == 0)
+         is_legal_option_string = (string(1:2) == '--' .and. verify(string(3:), ALLOWED_CHARACTERS) == 0)
       end select
 
    end function is_legal_option_string

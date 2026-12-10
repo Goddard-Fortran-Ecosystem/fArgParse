@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Add temporary LFortran workarounds in `src/BaseAction.F90` (lfortran/lfortran#20106) and `src/ArgParser.F90` (lfortran/lfortran#20112).
+- Add temporary LFortran workaround in `src/ArgParser.F90` (lfortran/lfortran#20476).
 
 ## [1.13.1] - 2026-12-03
 
