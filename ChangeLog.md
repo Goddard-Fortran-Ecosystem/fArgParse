@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Added
+
+- Add `cmake/LFortran.cmake` with initial compiler flags for LFortran.
+
+### Removed
+
+- Remove obsolete gfortran-8.2 `select type` workaround in `src/ArgParser.F90` (`get_defaults`).
+
 ## [1.13.1] - 2026-12-03
 
 ### Fixed
