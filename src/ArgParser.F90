@@ -537,18 +537,7 @@ contains
          opt => option_iter%of()
          if (opt%has_default()) then
             q => opt%get_default()
-            ! shortcut: lfortran/lfortran#20476, remove #ifdef once select type on class(*), pointer dereferences _data
-#ifdef __LFORTRAN__
             call option_values%insert(opt%get_destination(), q)
-#else
-            ! workaround for gfortran
-            select type (q)
-            type is (String)
-               call option_values%insert(opt%get_destination(), q)
-            class default
-               call option_values%insert(opt%get_destination(), q)
-            end select
-#endif
          end if
          call option_iter%next()
       end do
