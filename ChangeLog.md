@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Add `cmake/LFortran.cmake` with initial compiler flags for LFortran.
 
+### Changed
+
+- Update `extern/gFTL-shared` submodule to v1.14.0.
+- Report unrecognized Fortran compilers with a fatal CMake error pointing to `README.md`.
+
 ### Removed
 
 - Remove obsolete gfortran-8.2 `select type` workaround in `src/ArgParser.F90` (`get_defaults`).
