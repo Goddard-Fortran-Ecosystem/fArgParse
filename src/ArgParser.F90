@@ -537,13 +537,7 @@ contains
          opt => option_iter%of()
          if (opt%has_default()) then
             q => opt%get_default()
-            ! workaround for gfortran
-            select type (q)
-            type is (String)
-               call option_values%insert(opt%get_destination(), q)
-            class default
-               call option_values%insert(opt%get_destination(), q)
-            end select
+            call option_values%insert(opt%get_destination(), q)
          end if
          call option_iter%next()
       end do
