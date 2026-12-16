@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 
 project (FARGPARSE
-  VERSION 1.13.1
+  VERSION 1.14.0
   LANGUAGES Fortran)
 
 # Most users of this software do not (should not?) have permissions to
