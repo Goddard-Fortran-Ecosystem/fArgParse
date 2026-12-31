@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [1.14.2] - 2026-12-31
+
+### Changed
+
+- Update `extern/gFTL-shared` submodule to v1.14.2 (picks up `gFTL v1.19.2` workaround for `ifx 2026.0+` inliner ICE in v2 Set/Map/OrderedMap).
+
 ## [1.14.1] - 2026-12-23
 
 ### Changed
